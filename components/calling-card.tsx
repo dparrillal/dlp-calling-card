@@ -2,9 +2,24 @@ import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 
 const highlights = [
-  { label: 'Marine veteran', focus: 'origin-[5%_70%]' },
-  { label: 'Banking experience', focus: 'origin-[45%_35%]' },
-  { label: 'Pursuing a career in IT', focus: 'origin-[80%_15%]' },
+  {
+    label: 'Marine veteran',
+    src: '/images/squad.jpeg',
+    alt: 'Game-style render of a Marine squad standing beside a Humvee',
+    focus: 'object-[65%_40%]',
+  },
+  {
+    label: 'Banking experience',
+    src: '/images/finance.jpeg',
+    alt: 'Curving teal glass skyscraper in a financial district',
+    focus: 'object-[50%_45%]',
+  },
+  {
+    label: 'Pursuing a career in IT',
+    src: '/images/student.jpeg',
+    alt: 'Game-style render of a developer working at a terminal in a server room',
+    focus: 'object-[60%_40%]',
+  },
 ]
 
 function TopStrip() {
@@ -70,11 +85,11 @@ export function CallingCard() {
               <li key={item.label} className="flex flex-col gap-1.5">
                 <div className="relative aspect-[16/9] overflow-hidden border border-foreground/10">
                   <Image
-                    src="/images/ribbons.png"
-                    alt=""
+                    src={item.src}
+                    alt={item.alt}
                     fill
-                    sizes="160px"
-                    className={`object-cover ${item.focus} scale-[3]`}
+                    sizes="(min-width: 768px) 170px, 33vw"
+                    className={`object-cover ${item.focus}`}
                   />
                 </div>
                 <span className="text-xs leading-snug text-foreground md:text-sm">
