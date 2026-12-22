@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
+import { ThumbnailLightbox } from './thumbnail-lightbox'
 
 const highlights = [
   {
@@ -83,15 +84,7 @@ export function CallingCard() {
           <ul className="grid grid-cols-3 gap-2" aria-label="About Davian">
             {highlights.map((item) => (
               <li key={item.label} className="flex flex-col gap-1.5">
-                <div className="relative aspect-[16/9] overflow-hidden border border-foreground/10">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes="(min-width: 768px) 170px, 33vw"
-                    className={`object-cover ${item.focus}`}
-                  />
-                </div>
+                <ThumbnailLightbox {...item} />
                 <span className="text-xs leading-snug text-foreground md:text-sm">
                   {item.label}
                 </span>
