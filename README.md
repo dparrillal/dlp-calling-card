@@ -2,9 +2,9 @@
 
 Personal calling card and contact site featuring a Y2K / PS2 back-cover inspired aesthetic.
 
-**Live Site:** [https://your-live-url.vercel.app](https://your-live-url.vercel.app)
+**Live Site:** https://dlp-calling-card.vercel.app
 
-![Calling Card Preview](./public/preview.png)
+![Calling Card Preview](<img width="2816" height="283" alt="preview-dlp" src="https://github.com/user-attachments/assets/7e237462-53ac-4451-be6e-f2ab8957bffb" />)
 
 ## Background Highlights
 - **Marine Corps Veteran** — Aviation Operations Specialist
