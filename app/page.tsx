@@ -16,6 +16,7 @@ export default function Page() {
         aria-hidden="true"
         className="-z-10 absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/30"
       />
+      <div aria-hidden="true" className="cover-grid pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="scanlines pointer-events-none absolute inset-0 -z-10" />
 
       <CallingCard />

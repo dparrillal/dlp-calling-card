@@ -4,7 +4,21 @@ const highlights = ['Marine veteran', 'Banking experience', 'Pursuing a career i
 
 export function CallingCard() {
   return (
-    <article className="boot glass-bevel relative flex w-full max-w-xl flex-col gap-8 overflow-hidden rounded-2xl border bg-card p-8 backdrop-blur-md md:p-12">
+    <article className="boot glass-bevel relative flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border bg-card backdrop-blur-md">
+      <div
+        aria-hidden="true"
+        className="flex items-center justify-between gap-4 border-b bg-background/90 px-6 py-3 md:px-12"
+      >
+        <span className="font-sans text-lg font-medium tracking-tight text-foreground md:text-xl">
+          Calling Card<sup className="ml-0.5 text-[0.6em]">2</sup>
+        </span>
+        <span className="flex items-stretch border border-foreground/60 font-display text-[0.6rem] uppercase leading-none text-foreground">
+          <span className="px-2 py-1">NTSC</span>
+          <span className="border-l border-foreground/60 px-2 py-1">U</span>
+        </span>
+      </div>
+
+      <div className="relative flex flex-col gap-8 p-8 md:p-12">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-foreground/10 to-transparent"
@@ -14,8 +28,9 @@ export function CallingCard() {
         <p className="font-display text-xs uppercase tracking-[0.3em] text-accent">
           Cloud Computing Student
         </p>
-        <h1 className="text-chrome font-display text-4xl leading-tight text-balance md:text-5xl">
-          Davian L. Parrilla
+        <h1 className="flex flex-col border-l border-accent/70 pl-4 font-display text-4xl leading-tight uppercase tracking-[0.08em] md:pl-5 md:text-5xl">
+          <span className="text-chrome">Davian L.</span>
+          <span className="text-chrome">Parrilla</span>
         </h1>
       </header>
 
@@ -53,6 +68,7 @@ export function CallingCard() {
           className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
       </a>
+      </div>
     </article>
   )
 }

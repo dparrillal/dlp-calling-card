@@ -90,6 +90,14 @@
     );
   }
 
+  .cover-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.86 0.11 210 / 14%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.86 0.11 210 / 14%) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
+  }
+
   .glass-bevel {
     box-shadow:
       inset 0 1px 0 oklch(1 0 0 / 30%),
