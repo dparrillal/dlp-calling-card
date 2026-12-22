@@ -1,7 +1,8 @@
 {
-  "name": "my-project",
+  "name": "calling-card",
   "version": "0.1.0",
   "private": true,
+  "description": "Personal calling card site for Davian L. Parrilla.",
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "next dev",

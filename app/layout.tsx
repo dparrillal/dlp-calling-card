@@ -11,10 +11,31 @@ const michroma = Michroma({
 })
 
 export const metadata: Metadata = {
-  title: 'Davian L. Parrilla | Cloud Computing Student',
+  metadataBase: new URL('https://dlp-calling-card.vercel.app'),
+  title: 'Davian L. Parrilla — Calling Card',
   description:
-    'Davian L. Parrilla: Cloud Computing student, Marine veteran with banking experience, pursuing a career in IT.',
-  generator: 'v0.app',
+    'Meet Davian L. Parrilla, a Marine Corps veteran with banking experience and a cloud computing student pursuing a career in IT.',
+  openGraph: {
+    title: 'Davian L. Parrilla — Calling Card',
+    description:
+      'Meet Davian L. Parrilla, a Marine Corps veteran with banking experience and a cloud computing student pursuing a career in IT.',
+    type: 'website',
+    images: [
+      {
+        url: '/site_preview.jpeg',
+        width: 1200,
+        height: 630,
+        alt: 'Davian L. Parrilla — Calling Card',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Davian L. Parrilla — Calling Card',
+    description:
+      'Meet Davian L. Parrilla, a Marine Corps veteran with banking experience and a cloud computing student pursuing a career in IT.',
+    images: ['/site_preview.jpeg'],
+  },
   icons: {
     icon: [
       {

@@ -1,24 +1,22 @@
 # Davian L. Parrilla — Calling Card
 
-Personal calling card and contact site featuring a Y2K / PS2 back-cover inspired aesthetic.
+I'm Davian L. Parrilla, a Marine Corps veteran with banking experience and a cloud computing student pursuing a career in IT. [Connect with me on LinkedIn](https://linkedin.com/in/davianparrilla).
 
-**Live Site:** https://dlp-calling-card.vercel.app
+**Live site:** https://dlp-calling-card.vercel.app/
 
-![Calling Card Preview](<img width="2816" height="283" alt="preview-dlp" src="https://github.com/user-attachments/assets/7e237462-53ac-4451-be6e-f2ab8957bffb" />)
-
-## Background Highlights
-- **Marine Corps Veteran** — Aviation Operations Specialist
-- **Banking Experience** — Member Service Representative II
-- **Cloud Computing Student** — Pursuing a career in IT & cloud engineering
+![Calling card preview](./public/site_preview.jpeg)
 
 ## Tech Stack
-- **Framework:** Next.js / React
-- **Styling:** Tailwind CSS
-- **Hosting:** Vercel
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Vercel Analytics
 
 ## Run Locally
+
 ```bash
-git clone [https://github.com/dparrillal/calling-card.git](https://github.com/dparrillal/calling-card.git)
-cd calling-card
-npm install
-npm run dev
+pnpm install
+pnpm dev
+```
