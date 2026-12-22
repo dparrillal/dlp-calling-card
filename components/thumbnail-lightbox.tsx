@@ -14,7 +14,21 @@ type ThumbnailLightboxProps = {
 export function ThumbnailLightbox({ label, src, alt, focus }: ThumbnailLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
-  const close = () => dialogRef.current?.close()
+  const close = () => {
+    const dialog = dialogRef.current
+    if (!dialog?.open || dialog.dataset.closing !== undefined) return
+    const panel = dialog.querySelector<HTMLElement>('.lightbox-panel')
+    dialog.dataset.closing = ''
+    const finish = () => {
+      delete dialog.dataset.closing
+      dialog.close()
+    }
+    if (!panel || panel.getAnimations().length === 0) {
+      finish()
+      return
+    }
+    panel.addEventListener('animationend', finish, { once: true })
+  }
 
   return (
     <>
@@ -36,12 +50,16 @@ export function ThumbnailLightbox({ label, src, alt, focus }: ThumbnailLightboxP
       <dialog
         ref={dialogRef}
         aria-label={label}
+        onCancel={(event) => {
+          event.preventDefault()
+          close()
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
-        className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-strip/85 backdrop:backdrop-blur-sm"
+        className="lightbox m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-strip/85 backdrop:backdrop-blur-sm"
       >
-        <figure className="flex flex-col gap-2 p-4">
+        <figure className="lightbox-panel flex flex-col gap-2 p-4">
           <div className="flex items-center justify-between gap-4 bg-strip px-4 py-2 text-strip-foreground">
             <figcaption className="text-sm font-semibold tracking-tight">{label}</figcaption>
             <button

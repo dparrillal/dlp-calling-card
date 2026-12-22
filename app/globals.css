@@ -133,3 +133,84 @@
     animation: none;
   }
 }
+
+@keyframes scanline-open {
+  0% {
+    opacity: 0;
+    clip-path: inset(50% 0 50% 0);
+    transform: scale(0.96);
+    filter: blur(10px) brightness(1.8);
+  }
+  45% {
+    opacity: 1;
+    clip-path: inset(49% 0 49% 0);
+    filter: blur(6px) brightness(1.6);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox[open] .lightbox-panel {
+  animation: scanline-open 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lightbox[open]::backdrop {
+  animation: backdrop-fade 0.35s ease-out both;
+}
+
+@keyframes scanline-close {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0) brightness(1);
+  }
+  60% {
+    opacity: 1;
+    clip-path: inset(49% 0 49% 0);
+    filter: blur(4px) brightness(1.8);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(50% 30% 50% 30%);
+    filter: blur(8px) brightness(2);
+  }
+}
+
+@keyframes backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.lightbox[data-closing] .lightbox-panel {
+  animation: scanline-close 0.32s cubic-bezier(0.6, 0, 0.8, 0.2) both;
+}
+
+.lightbox[data-closing]::backdrop {
+  animation: backdrop-out 0.32s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] .lightbox-panel {
+    animation: backdrop-fade 0.2s ease-out both;
+  }
+  .lightbox[data-closing] .lightbox-panel {
+    animation: backdrop-out 0.2s ease-in both;
+  }
+}
