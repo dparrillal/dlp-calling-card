@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
-import { ThumbnailLightbox } from './thumbnail-lightbox'
+import { ThumbnailGallery } from './thumbnail-lightbox'
 
 const highlights = [
   {
@@ -81,16 +81,7 @@ export function CallingCard() {
             </h1>
           </div>
 
-          <ul className="grid grid-cols-3 gap-2" aria-label="About Davian">
-            {highlights.map((item) => (
-              <li key={item.label} className="flex flex-col gap-1.5">
-                <ThumbnailLightbox {...item} />
-                <span className="text-xs leading-snug text-foreground md:text-sm">
-                  {item.label}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ThumbnailGallery items={highlights} />
 
           <a
             href="https://linkedin.com/in/davianparrilla"

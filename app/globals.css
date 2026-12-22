@@ -202,6 +202,23 @@
   animation: scanline-close 0.32s cubic-bezier(0.6, 0, 0.8, 0.2) both;
 }
 
+@keyframes photo-swap {
+  0% {
+    opacity: 0.2;
+    clip-path: inset(46% 0 46% 0);
+    filter: blur(6px) brightness(1.7);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0) brightness(1);
+  }
+}
+
+.lightbox .photo-swap {
+  animation: photo-swap 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
 .lightbox[data-closing]::backdrop {
   animation: backdrop-out 0.32s ease-in both;
 }
@@ -212,5 +229,8 @@
   }
   .lightbox[data-closing] .lightbox-panel {
     animation: backdrop-out 0.2s ease-in both;
+  }
+  .lightbox .photo-swap {
+    animation: backdrop-fade 0.2s ease-out both;
   }
 }
