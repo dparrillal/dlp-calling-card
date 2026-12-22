@@ -7,6 +7,8 @@
 @theme inline {
   --font-sans: var(--font-exo), 'Exo 2', sans-serif;
   --font-display: var(--font-michroma), 'Michroma', sans-serif;
+  --color-strip: var(--strip);
+  --color-strip-foreground: var(--strip-foreground);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -32,28 +34,30 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* PS2-era palette: midnight void, console blue, ice glass, chrome silver */
+/* Y2K poster palette: studio white, ink, glass teal, console-strip black */
 :root {
-  color-scheme: dark;
-  --background: oklch(0.14 0.04 258);
-  --foreground: oklch(0.96 0.015 230);
-  --card: oklch(0.2 0.05 255 / 45%);
-  --card-foreground: oklch(0.96 0.015 230);
-  --popover: oklch(0.18 0.05 258);
-  --popover-foreground: oklch(0.96 0.015 230);
-  --primary: oklch(0.52 0.2 262);
-  --primary-foreground: oklch(0.98 0.01 230);
-  --secondary: oklch(0.24 0.05 255);
-  --secondary-foreground: oklch(0.96 0.015 230);
-  --muted: oklch(0.24 0.05 255);
-  --muted-foreground: oklch(0.78 0.04 235);
-  --accent: oklch(0.86 0.11 210);
-  --accent-foreground: oklch(0.14 0.04 258);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.86 0.11 210 / 25%);
-  --input: oklch(0.86 0.11 210 / 25%);
-  --ring: oklch(0.86 0.11 210);
-  --radius: 0.75rem;
+  color-scheme: light;
+  --background: oklch(0.955 0.004 200);
+  --foreground: oklch(0.2 0.02 210);
+  --card: oklch(0.98 0.003 200);
+  --card-foreground: oklch(0.2 0.02 210);
+  --popover: oklch(0.98 0.003 200);
+  --popover-foreground: oklch(0.2 0.02 210);
+  --primary: oklch(0.45 0.08 185);
+  --primary-foreground: oklch(0.98 0.003 200);
+  --secondary: oklch(0.92 0.006 200);
+  --secondary-foreground: oklch(0.2 0.02 210);
+  --muted: oklch(0.92 0.006 200);
+  --muted-foreground: oklch(0.42 0.015 210);
+  --accent: oklch(0.6 0.1 180);
+  --accent-foreground: oklch(0.98 0.003 200);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.2 0.02 210 / 15%);
+  --input: oklch(0.2 0.02 210 / 15%);
+  --ring: oklch(0.6 0.1 180);
+  --strip: oklch(0.12 0.005 210);
+  --strip-foreground: oklch(0.98 0.003 200);
+  --radius: 0rem;
 }
 
 @layer base {

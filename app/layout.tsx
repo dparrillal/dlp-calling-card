@@ -1,9 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Exo_2, Michroma } from 'next/font/google'
+import { Inter_Tight, Michroma } from 'next/font/google'
 import './globals.css'
 
-const exo = Exo_2({ subsets: ['latin'], variable: '--font-exo' })
+const exo = Inter_Tight({ subsets: ['latin'], variable: '--font-exo' })
 const michroma = Michroma({
   subsets: ['latin'],
   weight: '400',
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0b1226',
+  colorScheme: 'light',
+  themeColor: '#0f1214',
 }
 
 export default function RootLayout({

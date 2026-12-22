@@ -1,73 +1,109 @@
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 
-const highlights = ['Marine veteran', 'Banking experience', 'Pursuing a career in IT']
+const highlights = [
+  { label: 'Marine veteran', focus: 'origin-[5%_70%]' },
+  { label: 'Banking experience', focus: 'origin-[45%_35%]' },
+  { label: 'Pursuing a career in IT', focus: 'origin-[80%_15%]' },
+]
+
+function TopStrip() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex items-center justify-between gap-4 bg-strip px-5 py-3 text-strip-foreground md:px-10"
+    >
+      <span className="font-sans text-lg font-semibold tracking-tight md:text-2xl">
+        Calling Card<sup className="ml-0.5 text-[0.55em] font-normal">2</sup>
+      </span>
+      <span className="flex items-stretch border border-strip-foreground/70 font-display text-[0.6rem] uppercase leading-none">
+        <span className="px-2 py-1">NTSC</span>
+        <span className="border-l border-strip-foreground/70 px-2 py-1">U</span>
+      </span>
+    </div>
+  )
+}
 
 export function CallingCard() {
   return (
-    <article className="boot glass-bevel relative flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border bg-card backdrop-blur-md">
-      <div
-        aria-hidden="true"
-        className="flex items-center justify-between gap-4 border-b bg-background/90 px-6 py-3 md:px-12"
-      >
-        <span className="font-sans text-lg font-medium tracking-tight text-foreground md:text-xl">
-          Calling Card<sup className="ml-0.5 text-[0.6em]">2</sup>
-        </span>
-        <span className="flex items-stretch border border-foreground/60 font-display text-[0.6rem] uppercase leading-none text-foreground">
-          <span className="px-2 py-1">NTSC</span>
-          <span className="border-l border-foreground/60 px-2 py-1">U</span>
-        </span>
-      </div>
+    <article className="relative flex min-h-svh flex-col overflow-hidden bg-background text-foreground">
+      <TopStrip />
 
-      <div className="relative flex flex-col gap-8 p-8 md:p-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-foreground/10 to-transparent"
-      />
-
-      <header className="relative flex flex-col gap-4">
-        <p className="font-display text-xs uppercase tracking-[0.3em] text-accent">
-          Cloud Computing Student
-        </p>
-        <h1 className="flex flex-col border-l border-accent/70 pl-4 font-display text-4xl leading-tight uppercase tracking-[0.08em] md:pl-5 md:text-5xl">
-          <span className="text-chrome">Davian L.</span>
-          <span className="text-chrome">Parrilla</span>
-        </h1>
-      </header>
-
-      <ul className="relative flex flex-col gap-3" aria-label="About Davian">
-        {highlights.map((item) => (
-          <li
-            key={item}
-            className="flex items-center gap-3 text-base leading-relaxed text-muted-foreground md:text-lg"
-          >
-            <span
-              aria-hidden="true"
-              className="size-2 rotate-45 bg-accent shadow-[0_0_10px_var(--accent)]"
-            />
-            {item}
-          </li>
-        ))}
-      </ul>
-
-      <a
-        href="https://linkedin.com/in/davianparrilla"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative flex items-center justify-between gap-4 rounded-xl border border-accent/40 bg-primary px-5 py-4 text-primary-foreground transition-colors hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-      >
-        <span className="flex flex-col gap-1">
-          <span className="font-display text-xs uppercase tracking-[0.2em]">
-            Connect on LinkedIn
-          </span>
-          <span className="text-sm text-primary-foreground/80">
-            linkedin.com/in/davianparrilla
-          </span>
-        </span>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      <div className="relative isolate flex flex-1 flex-col justify-between gap-10 px-5 pt-6 pb-6 md:px-10 md:pt-8">
+        <Image
+          src="/images/ribbons.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-[20%_0%]"
         />
-      </a>
+        <div
+          aria-hidden="true"
+          className="-z-10 absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent md:bg-gradient-to-tl md:via-background/30"
+        />
+
+        <header className="boot flex flex-col gap-1">
+          <p className="text-balance font-sans text-2xl font-bold tracking-tight md:text-3xl">
+            Cloud Computing Student.
+          </p>
+        </header>
+
+        <section
+          aria-labelledby="name"
+          className="boot flex flex-col gap-5 self-end md:max-w-lg [animation-delay:300ms]"
+        >
+          <div className="flex flex-col">
+            <h1
+              id="name"
+              className="text-balance font-sans text-5xl font-bold leading-none tracking-tighter md:text-7xl"
+            >
+              davian l. parrilla
+              <span aria-hidden="true" className="text-accent">
+                .
+              </span>
+            </h1>
+          </div>
+
+          <ul className="grid grid-cols-3 gap-2" aria-label="About Davian">
+            {highlights.map((item) => (
+              <li key={item.label} className="flex flex-col gap-1.5">
+                <div className="relative aspect-[16/9] overflow-hidden border border-foreground/10">
+                  <Image
+                    src="/images/ribbons.png"
+                    alt=""
+                    fill
+                    sizes="160px"
+                    className={`object-cover ${item.focus} scale-[3]`}
+                  />
+                </div>
+                <span className="text-xs leading-snug text-foreground md:text-sm">
+                  {item.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="https://linkedin.com/in/davianparrilla"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-4 bg-foreground px-5 py-4 text-background transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            <span className="flex flex-col gap-0.5">
+              <span className="text-sm font-semibold tracking-tight">Connect on LinkedIn</span>
+              <span className="text-xs text-background/75">linkedin.com/in/davianparrilla</span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </section>
+
+        <footer className="text-xs leading-tight text-muted-foreground">
+          <p>{'© 2026 Davian L. Parrilla'}</p>
+        </footer>
       </div>
     </article>
   )
